@@ -23,7 +23,7 @@ void Units::choose (bool m)
 juce::String Units::show (float feet)
 {
     const float v = metres() ? feet / (float) hose::kFeetPerMetre : feet;
-    return juce::String (v, v < 20 ? 1 : 0) + (metres() ? " m" : " ft");
+    return (v < 20 ? juce::String (v, 1) : juce::String (juce::roundToInt (v))) + (metres() ? " m" : " ft");
 }
 float Units::read (const juce::String& s)
 {

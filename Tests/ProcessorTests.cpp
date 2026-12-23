@@ -64,6 +64,16 @@ int main (int argc, char** argv)
         check (text() == "25 ft" && std::abs (typed ("10") - 10) < 0.01f && std::abs (typed ("10 m") - 32.808f) < 0.01f, "in feet: " + text());
         e.yard.setMetres (true); check (text() == "7.6 m" && std::abs (typed ("10") - 32.808f) < 0.01f && std::abs (typed ("10 ft") - 10) < 0.01f, "in metres: " + text());
         check (was == q->getValue(), "changing units leaves the hose alone");
+        for (bool m : { false, true })
+        {   // every reading is short: one decimal under 20, none above
+            e.yard.setMetres (m); juce::String bad;
+            for (int i = 0; i <= 20000 && bad.isEmpty(); ++i)
+            {
+                const auto t = q->getText ((float) i / 20000, 64), n = t.upToFirstOccurrenceOf (" ", false, false);
+                if (n.fromFirstOccurrenceOf (".", false, false).length() > (n.getFloatValue() > 20 ? 0 : 1)) bad = t;
+            }
+            check (bad.isEmpty(), juce::String ("lengths read cleanly in ") + (m ? "metres " : "feet ") + bad);
+        }
         GardenHoseProcessor again; check (Units::metres() && Places::units().loadFileAsString() == "m", "and the choice is remembered");
         e.yard.setMetres (false);
     }
