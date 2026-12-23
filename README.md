@@ -9,7 +9,7 @@ Two hoses, each with a speaker taped to one end and a microphone to the other. T
 ## Get it
 **0.5 beta.** Download the installer from [Releases](https://github.com/clickysteve/garden-hose/releases). It is for macOS 12 or later, on Apple silicon and Intel, as an Audio Unit, VST3 and CLAP. It is a beta: settings may still change between versions.
 
-**[Read the owner's manual](docs/Garden-Hose-Manual.pdf)** (PDF, 15 pages, mostly pictures).
+**[Try it in your browser](https://garden-hose.allmyfriendsaresynths.com/)**: an owner's manual you can play with, with sounds from every hose. There is also a [PDF](docs/Garden-Hose-Manual.pdf) (15 pages, mostly pictures).
 
 ## What it looks like
 | | |
