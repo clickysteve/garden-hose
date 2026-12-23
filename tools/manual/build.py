@@ -230,12 +230,13 @@ main{padding:24px 40px 0;height:663px;position:relative}
 .back{background:#1d2b4a;color:var(--cream)}.stars i{position:absolute;height:auto;aspect-ratio:1;border-radius:50%;background:var(--cream);opacity:.8}.moon{position:absolute;right:120px;top:80px;width:110px;height:110px;border-radius:50%;background:var(--cream);border:3.4px solid var(--ink)}.moon::before{content:"";position:absolute;left:28px;top:44px;width:15px;height:3.4px;background:var(--ink);box-shadow:32px 0 var(--ink)}.moon::after{content:"";position:absolute;left:42px;top:58px;width:20px;height:9px;border:3.4px solid var(--ink);border-top:0;border-radius:0 0 12px 12px}
 .backtext{position:absolute;left:84px;top:84px;width:680px;font-size:18px;z-index:2}.backtext h1{font-size:44px;margin-bottom:18px}.backtext p{margin-bottom:14px}.small{font-size:14.5px;margin-top:22px;opacity:.9}.back .hedge{bottom:168px;height:84px}.lawn.night{position:absolute;left:0;right:0;bottom:0;height:170px;border-top:3px solid var(--ink);background:repeating-linear-gradient(100deg,#40593f 0 62px,#4a6646 62px 124px)}.end{position:absolute;left:0;right:0;bottom:66px;text-align:center;font-size:25px;font-weight:700}
 '''
-draw()
-html = work / "manual.html"
-html.write_text(f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Garden Hose: The Owner\'s Manual</title><style>{css}</style><body>{"".join(pages)}</body></html>')
-chrome = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
-pdf = root / "docs/Garden-Hose-Manual.pdf"
-subprocess.run([chrome, "--headless", "--disable-gpu", f"--user-data-dir={work/'chrome'}", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", html.as_uri()], check=True, stderr=subprocess.DEVNULL, timeout=120)
-images = root / "docs/images"; images.mkdir(exist_ok=True)
-for n in ["window", "window-rain", "window-night"]: shutil.copyfile(art / f"{n}.png", images / f"{n}.png")
-print(f"{len(pages)} pages, {pdf.stat().st_size / 1e6:.1f} MB")
+if __name__ == "__main__":
+    draw()
+    html = work / "manual.html"
+    html.write_text(f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Garden Hose: The Owner\'s Manual</title><style>{css}</style><body>{"".join(pages)}</body></html>')
+    chrome = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    pdf = root / "docs/Garden-Hose-Manual.pdf"
+    subprocess.run([chrome, "--headless", "--disable-gpu", f"--user-data-dir={work/'chrome'}", "--no-pdf-header-footer", f"--print-to-pdf={pdf}", html.as_uri()], check=True, stderr=subprocess.DEVNULL, timeout=120)
+    images = root / "docs/images"; images.mkdir(exist_ok=True)
+    for n in ["window", "window-rain", "window-night"]: shutil.copyfile(art / f"{n}.png", images / f"{n}.png")
+    print(f"{len(pages)} pages, {pdf.stat().st_size / 1e6:.1f} MB")

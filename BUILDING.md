@@ -43,3 +43,14 @@ python3 tools/manual/build.py
 ```
 
 It needs Google Chrome to make the PDF. `docs/images/ends.png` is page 8.
+
+## The online manual
+`docs/index.html` is made from the same words and pictures as the PDF, plus sounds recorded through the plugin:
+
+```bash
+cmake --build build --target Art Clips
+python3 tools/manual/web.py
+python3 -m http.server -d docs
+```
+
+It needs `ffmpeg` and `numpy`. Its look is in `tools/manual/web.css` and its workings in `tools/manual/web.js`; after changing only those, `web.py --page` skips the pictures and sounds. The delay sums in `web.js` copy `Source/HoseEngine.h`, so change both together. The download link follows the version in `CMakeLists.txt`.

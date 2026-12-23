@@ -5,3 +5,4 @@ JUCE
 .DS_Store
 *.pkg
 demos/
+__pycache__/

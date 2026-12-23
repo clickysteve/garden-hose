@@ -68,11 +68,11 @@ if(APPLE)
     endif()
 endif()
 
-# ---------- on demand: cmake --build build --target EngineTests ProcessorTests Snapshot Render Art ----------
+# ---------- on demand: cmake --build build --target EngineTests ProcessorTests Snapshot Render Art Clips ----------
 add_executable(EngineTests EXCLUDE_FROM_ALL Tests/EngineTests.cpp)
 target_include_directories(EngineTests PRIVATE Source)
 target_compile_features(EngineTests PRIVATE cxx_std_17)
-foreach(tool IN ITEMS ProcessorTests:Tests/ProcessorTests.cpp Snapshot:tools/ui-snapshot/Snapshot.cpp Render:tools/render/Render.cpp Art:tools/manual/Art.cpp)
+foreach(tool IN ITEMS ProcessorTests:Tests/ProcessorTests.cpp Snapshot:tools/ui-snapshot/Snapshot.cpp Render:tools/render/Render.cpp Art:tools/manual/Art.cpp Clips:tools/manual/Clips.cpp)
     string(REPLACE ":" ";" pair ${tool})
     list(GET pair 0 name)
     list(GET pair 1 file)
