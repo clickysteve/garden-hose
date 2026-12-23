@@ -33,3 +33,13 @@ GH_NOTARY_PROFILE=YOUR_PROFILE tools/package-macos.sh
 ```
 
 `--no-notarize` signs and packages without submitting to Apple. The version, and the label people see, live in `CMakeLists.txt`.
+
+## The manual
+`docs/Garden-Hose-Manual.pdf` and the pictures in `docs/images` are drawn by the plugin's own code:
+
+```bash
+cmake --build build --target Art
+python3 tools/manual/build.py
+```
+
+It needs Google Chrome to make the PDF. `docs/images/ends.png` is page 8.

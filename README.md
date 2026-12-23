@@ -9,6 +9,16 @@ Two hoses, each with a speaker taped to one end and a microphone to the other. T
 ## Get it
 **0.5 beta.** Download the installer from [Releases](https://github.com/clickysteve/garden-hose/releases). It is for macOS 12 or later, on Apple silicon and Intel, as an Audio Unit, VST3 and CLAP. It is a beta: settings may still change between versions.
 
+**[Read the owner's manual](docs/Garden-Hose-Manual.pdf)** (PDF, 15 pages, mostly pictures).
+
+## What it looks like
+| | |
+|---|---|
+| ![A garden hose and a PVC pipe side by side, on a fine day](docs/images/window.png) | ![A copper pipe and a PVC pipe cut to a note, in the rain](docs/images/window-rain.png) |
+| A fine day | Rain, playing two pipes cut to a note |
+| ![A pool hose full of bees and a drainpipe full of honey, at night](docs/images/window-night.png) | ![A page of the manual showing all fourteen speakers and microphones](docs/images/ends.png) |
+| A still night, with bees in one hose and honey in the other | Things to tape to the ends, from [the manual](docs/Garden-Hose-Manual.pdf) |
+
 ## In the garden
 - **Drag a hose** right for more, left for less. Shift for fine control.
 - **Click a speaker or microphone** to change it.
