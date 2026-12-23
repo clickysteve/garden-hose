@@ -1,0 +1,4 @@
+Garden Hose by AMFAS
+
+Installs the Audio Unit, VST3 and CLAP plugins into /Library/Audio/Plug-Ins.
+Restart your DAW afterwards. No hose required.

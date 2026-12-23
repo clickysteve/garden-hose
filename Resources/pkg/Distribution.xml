@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Garden Hose @VERSION@</title>
+    <organization>com.amfas</organization>
+    <domains enable_localSystem="true" enable_anywhere="false" enable_currentUserHome="false"/>
+    <options customize="allow" require-scripts="false" rootVolumeOnly="true" hostArchitectures="arm64,x86_64"/>
+    <volume-check><allowed-os-versions><os-version min="12.0"/></allowed-os-versions></volume-check>
+    <welcome file="welcome.txt" mime-type="text/plain"/>
+    <choices-outline>
+        <line choice="au"/>
+        <line choice="vst3"/>
+        <line choice="clap"/>
+    </choices-outline>
+    <choice id="au" title="Audio Unit" description="For Logic Pro and GarageBand." start_selected="true"><pkg-ref id="com.amfas.gardenhose.au"/></choice>
+    <pkg-ref id="com.amfas.gardenhose.au">GardenHose_au.pkg</pkg-ref>
+    <choice id="vst3" title="VST3" description="For Ableton Live, Bitwig, Cubase, Reaper and others." start_selected="true"><pkg-ref id="com.amfas.gardenhose.vst3"/></choice>
+    <pkg-ref id="com.amfas.gardenhose.vst3">GardenHose_vst3.pkg</pkg-ref>
+    <choice id="clap" title="CLAP" description="For Bitwig, Reaper and others." start_selected="true"><pkg-ref id="com.amfas.gardenhose.clap"/></choice>
+    <pkg-ref id="com.amfas.gardenhose.clap">GardenHose_clap.pkg</pkg-ref>
+</installer-gui-script>

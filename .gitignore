@@ -1,0 +1,7 @@
+build/
+build_release/
+dist/
+JUCE
+.DS_Store
+*.pkg
+demos/
