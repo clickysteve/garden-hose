@@ -51,3 +51,8 @@ If you change a preset, a drip hangs off its name. Click the drip, or pick the p
 SAVE keeps the current settings. Your presets are at the top of the preset menu, which can also delete them. Each is a file in `~/Library/Audio/Presets/AMFAS/Garden Hose`, so copy them to share or back up.
 
 The physics and the sources are in [docs/RESEARCH.md](docs/RESEARCH.md). Building is in [BUILDING.md](BUILDING.md).
+
+## Licence
+Copyright (C) 2026 AMFAS. Free software under the [GNU AGPLv3](LICENSE): use it, change it and share it, but share your source under the same terms. Music you make with it is yours.
+
+Built with [JUCE](https://juce.com) (AGPLv3) and [clap-juce-extensions](https://github.com/free-audio/clap-juce-extensions) (MIT).
